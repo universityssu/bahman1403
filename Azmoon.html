@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمون آنلاین | پلتفرم آموزشی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --accent-color: #ff8a00;
+            --correct-color: #4caf50;
+            --wrong-color: #f44336;
+            --text-color: #333;
+            --light-text: #fff;
+            --background: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-animation li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .background-animation li:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+        }
+
+        .background-animation li:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .background-animation li:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .background-animation li:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .background-animation li:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+
+        .background-animation li:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+        }
+
+        .background-animation li:nth-child(7) {
+            left: 35%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 7s;
+        }
+
+        .background-animation li:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+
+        .background-animation li:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+
+        .background-animation li:nth-child(10) {
+            left: 85%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            width: 100%;
+        }
+
+        .page-title {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 1s ease-out;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 2rem;
+            color: var(--light-text);
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-title p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .upload-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            text-align: center;
+            animation: slideIn 1s ease-out;
+        }
+
+        .file-input-container {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-label {
+            display: inline-block;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .file-input-label:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .file-name {
+            margin-top: 10px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .exam-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+            display: none;
+        }
+
+        .sheet-title {
+            color: var(--light-text);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .question-title {
+            color: var(--light-text);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-5px);
+        }
+
+        .option.selected {
+            background: rgba(78, 84, 200, 0.3);
+            border: 1px solid var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid var(--correct-color);
+        }
+
+        .option.wrong {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid var(--wrong-color);
+        }
+
+        .option-number {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: var(--light-text);
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-color);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        .results-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+            display: none;
+        }
+
+        .results-title {
+            color: var(--light-text);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .restart-btn {
+            padding: 15px 30px;
+            background: var(--accent-color);
+            color: var(--light-text);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-content p {
+            color: var(--light-text);
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page-title h1 {
+                font-size: 1.7rem;
+            }
+            
+            .question-title {
+                font-size: 1.1rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- افکت زمینه نورانی -->
+    <ul class="background-animation">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <div class="container">
+        <header>
+            <div class="page-title">
+                <h1>آزمون آنلاین</h1>
+                <p>فایل اکسل حاوی سوالات را بارگذاری کنید</p>
+                <p style="font-size: 0.9rem; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+                    فرمت پاسخ‌های صحیح: مانند C5 (گزینه C سوال 5)، B3 (گزینه B سوال 3)
+                </p>
+            </div>
+        </header>
+
+        <section class="upload-section">
+            <h2>بارگذاری فایل اکسل</h2>
+            <div class="file-input-container">
+                <label for="excel-file" class="file-input-label">
+                    <i class="fas fa-upload"></i> انتخاب فایل اکسل
+                </label>
+                <input type="file" id="excel-file" class="file-input" accept=".xlsx, .xls">
+                <div class="file-name" id="file-name">هیچ فایلی انتخاب نشده است</div>
+            </div>
+        </section>
+
+        <div class="exam-container" id="exam-container">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <h2 class="sheet-title" id="sheet-title"></h2>
+            
+            <div class="question-container" id="question-container">
+                <h3 class="question-title" id="question-title"></h3>
+                
+                <div class="options-container" id="options-container">
+                    <!-- گزینه‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+                
+                <div class="explanation" id="explanation">
+                    <!-- پاسخ تشریحی اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn" disabled>
+                    <i class="fas fa-arrow-right"></i> سوال قبلی
+                </button>
+                <button class="nav-btn" id="next-btn">
+                    سوال بعدی <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <h2 class="results-title">نتایج آزمون</h2>
+            <p>آزمون به پایان رسید!</p>
+            <div class="score" id="score">0/0</div>
+            <p id="results-message"></p>
+            <button class="restart-btn" id="restart-btn">
+                <i class="fas fa-redo"></i> شروع مجدد
+            </button>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <p>Developed & Designed by Maziar</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // متغیرهای全局
+            let examData = [];
+            let currentSheetIndex = 0;
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            let score = 0;
+            
+            // عناصر DOM
+            const excelFileInput = document.getElementById('excel-file');
+            const fileNameDisplay = document.getElementById('file-name');
+            const examContainer = document.getElementById('exam-container');
+            const sheetTitle = document.getElementById('sheet-title');
+            const questionTitle = document.getElementById('question-title');
+            const optionsContainer = document.getElementById('options-container');
+            const explanation = document.getElementById('explanation');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progressBar = document.getElementById('progress-bar');
+            const resultsContainer = document.getElementById('results-container');
+            const scoreDisplay = document.getElementById('score');
+            const resultsMessage = document.getElementById('results-message');
+            const restartBtn = document.getElementById('restart-btn');
+            
+            // مدیریت انتخاب فایل
+            excelFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    fileNameDisplay.textContent = file.name;
+                    readExcelFile(file);
+                }
+            });
+            
+            // خواندن فایل اکسل
+            function readExcelFile(file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    
+                    // پردازش هر sheet
+                    examData = workbook.SheetNames.map(sheetName => {
+                        const worksheet = workbook.Sheets[sheetName];
+                        const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                        
+                        // پردازش سوالات
+                        const questions = [];
+                        let currentQuestion = null;
+                        
+                        for (let i = 1; i < jsonData.length; i++) {
+                            const row = jsonData[i];
+                            
+                            if (row[0] && row[0].toString().trim() !== '') {
+                                // اگر سوال جدید شروع شده
+                                if (currentQuestion) {
+                                    questions.push(currentQuestion);
+                                }
+                                
+                                // استخراج شماره سوال از پاسخ صحیح (مانند C5)
+                                let questionNumber = questions.length + 1;
+                                let correctAnswerLetter = '';
+                                
+                                if (row[5]) {
+                                    const match = row[5].toString().match(/^([A-E])(\d+)$/i);
+                                    if (match) {
+                                        correctAnswerLetter = match[1].toUpperCase();
+                                        questionNumber = parseInt(match[2]);
+                                    }
+                                }
+                                
+                                currentQuestion = {
+                                    title: row[0],
+                                    number: questionNumber,
+                                    options: [
+                                        { id: 'B', text: row[1] || '' },
+                                        { id: 'C', text: row[2] || '' },
+                                        { id: 'D', text: row[3] || '' },
+                                        { id: 'E', text: row[4] || '' }
+                                    ].filter(opt => opt.text !== ''),
+                                    correctAnswer: correctAnswerLetter,
+                                    explanation: row[6] || 'پاسخ تشریحی موجود نیست'
+                                };
+                            } else if (currentQuestion) {
+                                // اگر ادامه سوال قبلی است
+                                const additionalOptions = [
+                                    { id: 'B', text: row[1] || '' },
+                                    { id: 'C', text: row[2] || '' },
+                                    { id: 'D', text: row[3] || '' },
+                                    { id: 'E', text: row[4] || '' }
+                                ].filter(opt => opt.text !== '');
+                                
+                                currentQuestion.options = [...currentQuestion.options, ...additionalOptions];
+                            }
+                        }
+                        
+                        if (currentQuestion) {
+                            questions.push(currentQuestion);
+                        }
+                        
+                        return {
+                            name: sheetName,
+                            questions: questions
+                        };
+                    });
+                    
+                    // شروع آزمون
+                    startExam();
+                };
+                
+                reader.readAsArrayBuffer(file);
+            }
+            
+            // شروع آزمون
+            function startExam() {
+                if (examData.length === 0) return;
+                
+                currentSheetIndex = 0;
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                score = 0;
+                
+                // مخفی کردن بخش آپلود و نمایش بخش آزمون
+                document.querySelector('.upload-section').style.display = 'none';
+                examContainer.style.display = 'block';
+                resultsContainer.style.display = 'none';
+                
+                // نمایش اولین سوال
+                showQuestion();
+            }
+            
+            // نمایش سوال فعلی
+            function showQuestion() {
+                if (currentSheetIndex >= examData.length) {
+                    showResults();
+                    return;
+                }
+                
+                const currentSheet = examData[currentSheetIndex];
+                const currentQuestion = currentSheet.questions[currentQuestionIndex];
+                
+                if (!currentQuestion) {
+                    // اگر sheet تمام شد، به sheet بعدی برو
+                    currentSheetIndex++;
+                    currentQuestionIndex = 0;
+                    
+                    if (currentSheetIndex >= examData.length) {
+                        showResults();
+                        return;
+                    }
+                    
+                    showQuestion();
+                    return;
+                }
+                
+                // به روزرسانی عنوان sheet
+                sheetTitle.textContent = `موضوع: ${currentSheet.name}`;
+                
+                // به روزرسانی عنوان سوال
+                questionTitle.textContent = `سوال ${currentQuestion.number}: ${currentQuestion.title}`;
+                
+                // پاک کردن گزینه‌های قبلی
+                optionsContainer.innerHTML = '';
+                
+                // نمایش گزینه‌ها
+                currentQuestion.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    
+                    // ایجاد عنصر برای شماره گزینه
+                    const optionNumber = document.createElement('div');
+                    optionNumber.className = 'option-number';
+                    optionNumber.textContent = index + 1;
+                    
+                    // ایجاد عنصر برای متن گزینه
+                    const optionText = document.createElement('div');
+                    optionText.textContent = option.text;
+                    
+                    optionElement.appendChild(optionText);
+                    optionElement.appendChild(optionNumber);
+                    
+                    optionElement.dataset.optionId = option.id;
+                    
+                    // بررسی اگر کاربر قبلاً به این سوال پاسخ داده
+                    const userAnswer = getUserAnswer();
+                    if (userAnswer === option.id) {
+                        optionElement.classList.add('selected');
+                    }
+                    
+                    optionElement.addEventListener('click', () => selectOption(option.id));
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                // مخفی کردن پاسخ تشریحی
+                explanation.style.display = 'none';
+                explanation.innerHTML = `<strong>پاسخ تشریحی:</strong> ${currentQuestion.explanation}`;
+                
+                // به روزرسانی وضعیت دکمه‌های ناوبری
+                updateNavigationButtons();
+                
+                // به روزرسانی نوار پیشرفت
+                updateProgressBar();
+            }
+            
+            // انتخاب گزینه
+            function selectOption(optionId) {
+                // حذف انتخاب قبلی
+                const selectedOption = optionsContainer.querySelector('.selected');
+                if (selectedOption) {
+                    selectedOption.classList.remove('selected');
+                }
+                
+                // انتخاب گزینه جدید
+                const newSelectedOption = optionsContainer.querySelector(`[data-option-id="${optionId}"]`);
+                if (newSelectedOption) {
+                    newSelectedOption.classList.add('selected');
+                }
+                
+                // ذخیره پاسخ کاربر
+                saveUserAnswer(optionId);
+                
+                // نمایش پاسخ تشریحی پس از 1.5 ثانیه
+                setTimeout(() => {
+                    explanation.style.display = 'block';
+                    
+                    // نمایش پاسخ صحیح و ناصحیح
+                    const currentQuestion = examData[currentSheetIndex].questions[currentQuestionIndex];
+                    
+                    // پیدا کردن گزینه صحیح
+                    if (currentQuestion.correctAnswer) {
+                        const correctOption = optionsContainer.querySelector(`[data-option-id="${currentQuestion.correctAnswer}"]`);
+                        if (correctOption) {
+                            correctOption.classList.add('correct');
+                        }
+                    }
+                    
+                    // اگر پاسخ کاربر اشتباه است، آن را قرمز کن
+                    if (optionId !== currentQuestion.correctAnswer) {
+                        const wrongOption = optionsContainer.querySelector(`[data-option-id="${optionId}"]`);
+                        if (wrongOption) {
+                            wrongOption.classList.add('wrong');
+                        }
+                    }
+                    
+                    // غیرفعال کردن کلیک روی گزینه‌ها پس از پاسخ
+                    const allOptions = optionsContainer.querySelectorAll('.option');
+                    allOptions.forEach(opt => {
+                        opt.style.pointerEvents = 'none';
+                    });
+                    
+                    // به روزرسانی نمره
+                    if (optionId === currentQuestion.correctAnswer) {
+                        score++;
+                    }
+                }, 1500);
+            }
+            
+            // ذخیره پاسخ کاربر
+            function saveUserAnswer(optionId) {
+                // پیدا کردن پاسخ فعلی کاربر برای این سوال
+                const existingAnswerIndex = userAnswers.findIndex(
+                    answer => answer.sheetIndex === currentSheetIndex && 
+                             answer.questionIndex === currentQuestionIndex
+                );
+                
+                if (existingAnswerIndex !== -1) {
+                    userAnswers[existingAnswerIndex].answer = optionId;
+                } else {
+                    userAnswers.push({
+                        sheetIndex: currentSheetIndex,
+                        questionIndex: currentQuestionIndex,
+                        answer: optionId
+                    });
+                }
+            }
+            
+            // دریافت پاسخ کاربر برای سوال فعلی
+            function getUserAnswer() {
+                const answer = userAnswers.find(
+                    ans => ans.sheetIndex === currentSheetIndex && 
+                          ans.questionIndex === currentQuestionIndex
+                );
+                
+                return answer ? answer.answer : null;
+            }
+            
+            // به روزرسانی دکمه‌های ناوبری
+            function updateNavigationButtons() {
+                const currentSheet = examData[currentSheetIndex];
+                
+                // دکمه قبلی
+                if (currentQuestionIndex === 0 && currentSheetIndex === 0) {
+                    prevBtn.disabled = true;
+                } else {
+                    prevBtn.disabled = false;
+                }
+                
+                // دکمه بعدی
+                if (currentQuestionIndex === currentSheet.questions.length - 1 && 
+                    currentSheetIndex === examData.length - 1) {
+                    nextBtn.textContent = 'پایان آزمون';
+                } else {
+                    nextBtn.textContent = 'سوال بعدی <i class="fas fa-arrow-left"></i>';
+                }
+            }
+            
+            // به روزرسانی نوار پیشرفت
+            function updateProgressBar() {
+                let totalQuestions = 0;
+                let answeredQuestions = 0;
+                
+                examData.forEach(sheet => {
+                    totalQuestions += sheet.questions.length;
+                });
+                
+                answeredQuestions = userAnswers.length;
+                
+                const progressPercent = (answeredQuestions / totalQuestions) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+            }
+            
+            // نمایش نتایج
+            function showResults() {
+                examContainer.style.display = 'none';
+                resultsContainer.style.display = 'block';
+                
+                const totalQuestions = examData.reduce(
+                    (total, sheet) => total + sheet.questions.length, 0
+                );
+                
+                scoreDisplay.textContent = `${score}/${totalQuestions}`;
+                
+                // پیام بر اساس نمره
+                const percentage = (score / totalQuestions) * 100;
+                if (percentage >= 80) {
+                    resultsMessage.textContent = 'عالی! عملکرد بسیار خوبی داشتید.';
+                } else if (percentage >= 60) {
+                    resultsMessage.textContent = 'خوب! اما جای پیشرفت دارد.';
+                } else if (percentage >= 40) {
+                    resultsMessage.textContent = 'قابل قبول. نیاز به مطالعه بیشتر دارید.';
+                } else {
+                    resultsMessage.textContent = 'نیاز به تلاش بیشتر دارید.';
+                }
+            }
+            
+            // مدیریت کلیک روی دکمه‌های ناوبری
+            nextBtn.addEventListener('click', function() {
+                const currentSheet = examData[currentSheetIndex];
+                
+                // بررسی اگر کاربر به سوال پاسخ داده
+                const userAnswer = getUserAnswer();
+                if (!userAnswer) {
+                    alert('لطفاً به این سوال پاسخ دهید.');
+                    return;
+                }
+                
+                // رفتن به سوال بعدی
+                currentQuestionIndex++;
+                
+                // اگر سوالات sheet تمام شد، به sheet بعدی برو
+                if (currentQuestionIndex >= currentSheet.questions.length) {
+                    currentSheetIndex++;
+                    currentQuestionIndex = 0;
+                    
+                    // اگر sheetها تمام شد، نتایج را نشان بده
+                    if (currentSheetIndex >= examData.length) {
+                        showResults();
+                        return;
+                    }
+                }
+                
+                showQuestion();
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                // رفتن به سوال قبلی
+                currentQuestionIndex--;
+                
+                // اگر به ابتدای sheet رسیدیم، به sheet قبلی برو
+                if (currentQuestionIndex < 0) {
+                    currentSheetIndex--;
+                    
+                    // اگر sheet اول است، نمی‌توانیم بیشتر برویم
+                    if (currentSheetIndex < 0) {
+                        currentSheetIndex = 0;
+                        currentQuestionIndex = 0;
+                        return;
+                    }
+                    
+                    const prevSheet = examData[currentSheetIndex];
+                    currentQuestionIndex = prevSheet.questions.length - 1;
+                }
+                
+                showQuestion();
+            });
+            
+            // مدیریت دکمه شروع مجدد
+            restartBtn.addEventListener('click', function() {
+                // بازنشانی همه چیز
+                document.querySelector('.upload-section').style.display = 'block';
+                examContainer.style.display = 'none';
+                resultsContainer.style.display = 'none';
+                
+                excelFileInput.value = '';
+                fileNameDisplay.textContent = 'هیچ فایلی انتخاب نشده است';
+                
+                examData = [];
+                currentSheetIndex = 0;
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                score = 0;
+            });
+        });
+    </script>
+</body>
+</html>

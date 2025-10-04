@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کانال های تلگرامی - دانشگاه علوم پزشکی شهید صدوقی یزد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #159895;
+            --accent-color: #57c5b6;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --telegram-color: #0088cc;
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px var(--telegram-color); }
+            50% { box-shadow: 0 0 20px var(--telegram-color); }
+            100% { box-shadow: 0 0 5px var(--telegram-color); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* هدر */
+        header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            animation: pulse 3s infinite;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* بخش اصلی */
+        .channels-container {
+            margin-top: 100px;
+            padding: 40px 0;
+        }
+
+        .channels-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .channels-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        /* دسته‌بندی کانال‌ها */
+        .category {
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, var(--telegram-color), #34b7f1);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
+            animation: glow 3s infinite;
+        }
+
+        .category-header i {
+            font-size: 1.8rem;
+            margin-left: 15px;
+        }
+
+        .category-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        /* کارت کانال */
+        .channel-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        .channel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--telegram-color), #34b7f1);
+        }
+
+        .channel-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: var(--telegram-color);
+            animation: glow 2s infinite;
+        }
+
+        .channel-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--telegram-color), #34b7f1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .channel-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .channel-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .channel-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .channel-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(90deg, var(--telegram-color), #34b7f1);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .channel-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .channel-link:hover::before {
+            left: 100%;
+        }
+
+        .channel-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        .channel-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+        }
+
+        .stat i {
+            margin-left: 5px;
+        }
+
+        /* بخش جستجو */
+        .search-container {
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 25px rgba(0, 136, 204, 0.3);
+            transform: scale(1.02);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--telegram-color);
+            font-size: 1.2rem;
+        }
+
+        /* دکمه بازگشت به بالا */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--telegram-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+            animation: glow 2s infinite;
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* فوتر */
+        footer {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin: 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-section p, .footer-section a {
+            margin-bottom: 10px;
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-right: 10px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .channels-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .channels-title {
+                font-size: 2rem;
+            }
+            
+            .category-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .search-input {
+                font-size: 1rem;
+                padding: 12px 45px 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fab fa-telegram"></i>
+                    <h1>کانال های تلگرامی ما</h1>
+                </div>
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بخش اصلی -->
+    <div class="container">
+        <div class="channels-container">
+            <h2 class="channels-title">کانال‌ها و گروه‌های تلگرامی دانشگاه</h2>
+            
+            <!-- جستجو -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="جستجو در بین کانال‌ها و گروه‌ها..." id="searchInput">
+                </div>
+            </div>
+
+            <!-- دسته‌بندی 1: کانال‌های اصلی اطلاع‌رسانی -->
+            <div class="category">
+                <div class="category-header">
+                    <i class="fas fa-bullhorn"></i>
+                    <h2>کانال‌های اصلی اطلاع‌رسانی</h2>
+                </div>
+                <div class="channels-grid">
+                    <!-- کانال 1 -->
+                    <div class="channel-card" data-name="اطلاع رسانی پزشکی بهمن ۱۴۰۳">
+                        <div class="channel-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="channel-name">اطلاع رسانی پزشکی | بهمن ۱۴۰۳</h3>
+                        <p class="channel-description">اطلاعات مهم درسی، کلاسی و دانشگاهی برای دانشجویان پزشکی ورودی بهمن ۱۴۰۳</p>
+                        <a href="https://t.me/+Roj-uKkeFfBkMTU0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 2 -->
+                    <div class="channel-card" data-name="اطلاع رسانی جزوه بهمن ۱۴۰۳">
+                        <div class="channel-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="channel-name">اطلاع رسانی جزوه | بهمن ۱۴۰۳</h3>
+                        <p class="channel-description">به اشتراک گذاری جزوات، نمونه سوالات و منابع درسی برای دانشجویان</p>
+                        <a href="https://t.me/+V04MBEplJilkZDFk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 3 -->
+                    <div class="channel-card" data-name="ربات جزوه بات">
+                        <div class="channel-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="channel-name">ربات جزوه بات | مهر ۱۴۰۳</h3>
+                        <p class="channel-description">ربات هوشمند دسترسی به جزوات و منابع درسی با قابلیت جستجوی پیشرفته</p>
+                        <a href="https://t.me/medssubot" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> استفاده از ربات
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-download"></i> ۵۰۰+ جزوه</span>
+                            <span class="stat"><i class="fas fa-star"></i> فعال</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 4 -->
+                    <div class="channel-card" data-name="کانال فقط دانشجویان بهمن ۱۴۰۳">
+                        <div class="channel-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="channel-name">کانال فقط دانشجویان | بهمن ۱۴۰۳</h3>
+                        <p class="channel-description">کانال اختصاصی دانشجویان ورودی بهمن ۱۴۰۳ برای تبادل اطلاعات و تجربیات</p>
+                        <a href="https://t.me/+UWBrwb0-CW0zOWVk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> فعال</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 5 -->
+                    <div class="channel-card" data-name="کل مطالب ترم یک ورودی ۱۴۰۲">
+                        <div class="channel-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="channel-name">کل مطالب ترم یک | ورودی ۱۴۰۲</h3>
+                        <p class="channel-description">منابع و مطالب کامل ترم یک برای دانشجویان ورودی ۱۴۰۲</p>
+                        <a href="https://t.me/+qZceZ3jxpVpkODY0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> آموزشی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 6 -->
+                    <div class="channel-card" data-name="گروه اصلی تمام ورودی‌های بهمن">
+                        <div class="channel-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="channel-name">گروه اصلی تمام ورودی‌های بهمن</h3>
+                        <p class="channel-description">گروه عمومی برای تمام دانشجویان ورودی بهمن ۱۴۰۳</p>
+                        <a href="https://t.me/+XutOcV0v4egwMjJk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۵۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> عمومی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 7 -->
+                    <div class="channel-card" data-name="جزوات پزشکی ورودی ۱۴۰۰">
+                        <div class="channel-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h3 class="channel-name">جزوات پزشکی ورودی ۱۴۰۰</h3>
+                        <p class="channel-description">مجموعه جزوات و منابع درسی دانشجویان پزشکی ورودی ۱۴۰۰</p>
+                        <a href="https://t.me/+ve_t7FZidUkzOTI0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> آرشیوی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 8 -->
+                    <div class="channel-card" data-name="ترم یک چگونه درس بخوانیم">
+                        <div class="channel-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="channel-name">ترم یک چگونه درس بخوانیم</h3>
+                        <p class="channel-description">راهنمایی و مشاوره برای موفقیت در ترم اول دانشگاه</p>
+                        <a href="https://t.me/+nmVbVaEjYtJiZDZh" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> مشاوره‌ای</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 9 -->
+                    <div class="channel-card" data-name="اطلاع رسانی جامع دانشکده پزشکی">
+                        <div class="channel-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3 class="channel-name">اطلاع رسانی جامع دانشکده پزشکی</h3>
+                        <p class="channel-description">اطلاعات جامع و رسمی دانشکده پزشکی دانشگاه</p>
+                        <a href="https://t.me/+7U4h9W6Nm3djZWI0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۶۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 10 -->
+                    <div class="channel-card" data-name="علوم پایه اطلاع رسانی">
+                        <div class="channel-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3 class="channel-name">علوم پایه – اطلاع رسانی</h3>
+                        <p class="channel-description">اطلاعات مربوط به دروس علوم پایه پزشکی</p>
+                        <a href="https://t.me/+uzGS3pZLaOszODA0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> تخصصی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 11 -->
+                    <div class="channel-card" data-name="کانال SSU GUIDE">
+                        <div class="channel-icon">
+                            <i class="fas fa-map-signs"></i>
+                        </div>
+                        <h3 class="channel-name">کانال SSU GUIDE</h3>
+                        <p class="channel-description">راهنمای جامع دانشجویان جدید دانشگاه علوم پزشکی یزد</p>
+                        <a href="https://t.me/+WRfkEI4d9UQ5NGI0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۷۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> راهنما</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 12 -->
+                    <div class="channel-card" data-name="منابع علوم پایه پزشکی یزد">
+                        <div class="channel-icon">
+                            <i class="fas fa-book-medical"></i>
+                        </div>
+                        <h3 class="channel-name">منابع علوم پایه پزشکی یزد</h3>
+                        <p class="channel-description">منابع تخصصی دروس علوم پایه پزشکی دانشگاه یزد</p>
+                        <a href="https://t.me/+1sgsKnlmXMRmNDM0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> تخصصی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 13 -->
+                    <div class="channel-card" data-name="جزوات پزشکی مهر ۱۴۰۳">
+                        <div class="channel-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3 class="channel-name">جزوات پزشکی | مهر ۱۴۰۳</h3>
+                        <p class="channel-description">جزوات و منابع درسی دانشجویان پزشکی ورودی مهر ۱۴۰۳</p>
+                        <a href="https://t.me/medicalcenter_Y3" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> آموزشی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 14 -->
+                    <div class="channel-card" data-name="گروه دانشجویان تعهدی ورودی ۱۴۰۳">
+                        <div class="channel-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="channel-name">گروه دانشجویان تعهدی ورودی ۱۴۰۳</h3>
+                        <p class="channel-description">گروه اختصاصی دانشجویان تعهدی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+ZFkbEWbnsFExN2Fk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-star"></i> اختصاصی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دسته‌بندی 2: کانال‌های رسمی دانشگاه و تشکل‌ها -->
+            <div class="category">
+                <div class="category-header">
+                    <i class="fas fa-university"></i>
+                    <h2>کانال‌های رسمی دانشگاه و تشکل‌ها</h2>
+                </div>
+                <div class="channels-grid">
+                    <!-- کانال 15 -->
+                    <div class="channel-card" data-name="پایگاه خبر رسانی مفدا">
+                        <div class="channel-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3 class="channel-name">پایگاه خبر رسانی مفدا</h3>
+                        <p class="channel-description">اخبار رسمی دانشگاه، اعلانات مهم و رویدادهای علمی-فرهنگی</p>
+                        <a href="https://t.me/yazdmefda" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۲۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 16 -->
+                    <div class="channel-card" data-name="شورای صنفی">
+                        <div class="channel-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="channel-name">شورای صنفی دانشگاه</h3>
+                        <p class="channel-description">پیگیری مشکلات دانشجویی و اطلاع رسانی در مورد امور صنفی</p>
+                        <a href="https://t.me/Shorayesenfiyazd" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۸۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 17 -->
+                    <div class="channel-card" data-name="امروز غذا چی داریم">
+                        <div class="channel-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="channel-name">امروز غذا چی داریم؟</h3>
+                        <p class="channel-description">منوی روزانه سلف دانشگاه و ارتباط با مسئولین تغذیه</p>
+                        <a href="https://t.me/cullinan_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۹۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-heart"></i> پرطرفدار</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 18 -->
+                    <div class="channel-card" data-name="سوپرگروه دانشگاه">
+                        <div class="channel-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="channel-name">سوپرگروه دانشگاه</h3>
+                        <p class="channel-description">گروه عمومی دانشگاه برای تبادل نظر و اطلاعات</p>
+                        <a href="https://t.me/ssu_uni" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۰۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> عمومی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 19 -->
+                    <div class="channel-card" data-name="مرکز المپیادهای علمی دانشجویی">
+                        <div class="channel-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="channel-name">مرکز المپیادهای علمی دانشجویی</h3>
+                        <p class="channel-description">اطلاعات مربوط به المپیادهای علمی دانشجویی دانشگاه</p>
+                        <a href="https://t.me/ssu_olympiad" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 20 -->
+                    <div class="channel-card" data-name="کمیته تحقیقات">
+                        <div class="channel-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3 class="channel-name">کمیته تحقیقات</h3>
+                        <p class="channel-description">اخبار و اطلاعات مربوط به فعالیت‌های تحقیقاتی دانشگاه</p>
+                        <a href="https://t.me/srcyazd" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 21 -->
+                    <div class="channel-card" data-name="کمیته توسعه آموزش">
+                        <div class="channel-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="channel-name">کمیته توسعه آموزش</h3>
+                        <p class="channel-description">اخبار و برنامه‌های مربوط به توسعه آموزش پزشکی</p>
+                        <a href="https://t.me/SCMED_Yazd" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> رسمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 22 -->
+                    <div class="channel-card" data-name="انجمن اسلامی نسل نو">
+                        <div class="channel-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h3 class="channel-name">انجمن اسلامی نسل نو</h3>
+                        <p class="channel-description">فعالیت‌های فرهنگی، مذهبی و اجتماعی انجمن اسلامی</p>
+                        <a href="https://t.me/ssu_nasleno" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۶۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> فرهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 23 -->
+                    <div class="channel-card" data-name="انجمن علمی دانشجویان علوم پزشکی یزد">
+                        <div class="channel-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3 class="channel-name">انجمن علمی دانشجویان علوم پزشکی یزد (IMSA)</h3>
+                        <p class="channel-description">فعالیت‌های علمی، کارگاه‌ها و همایش‌های دانشجویی</p>
+                        <a href="https://t.me/imsa_yazd" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۸۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> علمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 24 -->
+                    <div class="channel-card" data-name="انجمن علمی دانشجویان داروسازی یزد">
+                        <div class="channel-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="channel-name">انجمن علمی دانشجویان داروسازی یزد</h3>
+                        <p class="channel-description">اخبار و فعالیت‌های انجمن علمی دانشجویان داروسازی</p>
+                        <a href="https://t.me/yphs_sca" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> علمی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 25 -->
+                    <div class="channel-card" data-name="SCOME کمیته آموزش پزشکی">
+                        <div class="channel-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3 class="channel-name">SCOME – کمیته آموزش پزشکی</h3>
+                        <p class="channel-description">کمیته تخصصی آموزش پزشکی و برنامه‌های آموزشی</p>
+                        <a href="https://t.me/SCOME_Yazd" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> تخصصی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 26 -->
+                    <div class="channel-card" data-name="کانون زبان دانشگاه">
+                        <div class="channel-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="channel-name">کانون زبان دانشگاه</h3>
+                        <p class="channel-description">برنامه‌های آموزشی زبان و کارگاه‌های مرتبط</p>
+                        <a href="https://t.me/ssulc" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۵۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> آموزشی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 27 -->
+                    <div class="channel-card" data-name="مجمع کانون‌ها">
+                        <div class="channel-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="channel-name">مجمع کانون‌ها</h3>
+                        <p class="channel-description">هماهنگی و اطلاع‌رسانی فعالیت‌های کانون‌های دانشگاه</p>
+                        <a href="https://t.me/ssu_kanoon" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> هماهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 28 -->
+                    <div class="channel-card" data-name="کانون موسیقی">
+                        <div class="channel-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3 class="channel-name">کانون موسیقی</h3>
+                        <p class="channel-description">فعالیت‌های موسیقیایی و کلاس‌های آموزشی</p>
+                        <a href="https://t.me/Ssu_musighi_kanoon" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> فرهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 29 -->
+                    <div class="channel-card" data-name="کانون کتاب">
+                        <div class="channel-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="channel-name">کانون کتاب</h3>
+                        <p class="channel-description">نشست‌های کتابخوانی، معرفی کتاب و فعالیت‌های مرتبط</p>
+                        <a href="https://t.me/ssu_ketab" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> فرهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 30 -->
+                    <div class="channel-card" data-name="خیریه دانشجویی">
+                        <div class="channel-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="channel-name">خیریه دانشجویی</h3>
+                        <p class="channel-description">فعالیت‌های خیریه و کمک‌های مردمی دانشجویی</p>
+                        <a href="https://t.me/hemayat_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۵۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> خیریه</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 31 -->
+                    <div class="channel-card" data-name="کانون هنرهای تجسمی">
+                        <div class="channel-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="channel-name">کانون هنرهای تجسمی</h3>
+                        <p class="channel-description">فعالیت‌های هنری، نمایشگاه‌ها و کارگاه‌های تجسمی</p>
+                        <a href="https://t.me/tajasomi_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> هنری</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 32 -->
+                    <div class="channel-card" data-name="کانون شعر و ادب">
+                        <div class="channel-icon">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3 class="channel-name">کانون شعر و ادب</h3>
+                        <p class="channel-description">شب‌های شعر، نشست‌های ادبی و فعالیت‌های فرهنگی</p>
+                        <a href="https://t.me/ssu_poem" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> فرهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 33 -->
+                    <div class="channel-card" data-name="کانون قرآن و عترت">
+                        <div class="channel-icon">
+                            <i class="fas fa-quran"></i>
+                        </div>
+                        <h3 class="channel-name">کانون قرآن و عترت</h3>
+                        <p class="channel-description">فعالیت‌های قرآنی، جلسات تفسیر و برنامه‌های مذهبی</p>
+                        <a href="https://t.me/quranssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> مذهبی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 34 -->
+                    <div class="channel-card" data-name="کانون مهدویت">
+                        <div class="channel-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h3 class="channel-name">کانون مهدویت</h3>
+                        <p class="channel-description">فعالیت‌های مرتبط با مهدویت و انتظار</p>
+                        <a href="https://t.me/ssu_mahdaviat" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> مذهبی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 35 -->
+                    <div class="channel-card" data-name="کانون فیلم و عکس">
+                        <div class="channel-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <h3 class="channel-name">کانون فیلم و عکس</h3>
+                        <p class="channel-description">پخش فیلم، نقد و بررسی و کارگاه‌های عکاسی</p>
+                        <a href="https://t.me/film_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> فرهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 36 -->
+                    <div class="channel-card" data-name="کانون سلامت جوانان">
+                        <div class="channel-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="channel-name">کانون سلامت جوانان</h3>
+                        <p class="channel-description">برنامه‌های آموزشی و پیشگیرانه در حوزه سلامت</p>
+                        <a href="https://t.me/salamat_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> بهداشتی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 37 -->
+                    <div class="channel-card" data-name="کانون هلال احمر">
+                        <div class="channel-icon">
+                            <i class="fas fa-plus-square"></i>
+                        </div>
+                        <h3 class="channel-name">کانون هلال احمر</h3>
+                        <p class="channel-description">فعالیت‌های امدادی و آموزشی هلال احمر دانشجویی</p>
+                        <a href="https://t.me/ssuhelal" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> امدادی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 38 -->
+                    <div class="channel-card" data-name="کانون سلامت معنوی">
+                        <div class="channel-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3 class="channel-name">کانون سلامت معنوی</h3>
+                        <p class="channel-description">برنامه‌های معنوی، مشاوره و آرامش روان</p>
+                        <a href="https://t.me/SalamatManavi_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۲۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> معنوی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 39 -->
+                    <div class="channel-card" data-name="بسیج دانشجویی">
+                        <div class="channel-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h3 class="channel-name">بسیج دانشجویی</h3>
+                        <p class="channel-description">فعالیت‌های بسیج دانشجویی دانشگاه</p>
+                        <a href="https://t.me/ssubso" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۵۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> فرهنگی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 40 -->
+                    <div class="channel-card" data-name="کانون خیریه امام علی">
+                        <div class="channel-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3 class="channel-name">کانون خیریه امام علی (ع)</h3>
+                        <p class="channel-description">فعالیت‌های خیریه و کمک به نیازمندان</p>
+                        <a href="https://t.me/ssuimamali" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۳۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> خیریه</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 41 -->
+                    <div class="channel-card" data-name="هیئت حضرت علی اکبر">
+                        <div class="channel-icon">
+                            <i class="fas fa-place-of-worship"></i>
+                        </div>
+                        <h3 class="channel-name">هیئت حضرت علی اکبر (ع)</h3>
+                        <p class="channel-description">برنامه‌های مذهبی، مراسم‌ها و هیئت دانشجویی</p>
+                        <a href="https://t.me/aliakbar_ssu" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۴۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> مذهبی</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 42 -->
+                    <div class="channel-card" data-name="دیوار دانشگاه علوم پزشکی یزد">
+                        <div class="channel-icon">
+                            <i class="fas fa-columns"></i>
+                        </div>
+                        <h3 class="channel-name">دیوار دانشگاه علوم پزشکی یزد</h3>
+                        <p class="channel-description">تبلیغات، خرید و فروش و اطلاع‌رسانی دانشجویی</p>
+                        <a href="https://t.me/ssudivar" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در کانال
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۲۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-check"></i> عمومی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دسته‌بندی 3: گروه‌های منتورینگ ورودی ۱۴۰۳ -->
+            <div class="category">
+                <div class="category-header">
+                    <i class="fas fa-hands-helping"></i>
+                    <h2>گروه‌های منتورینگ ورودی ۱۴۰۳</h2>
+                </div>
+                <div class="channels-grid">
+                    <!-- کانال 43 -->
+                    <div class="channel-card" data-name="منتورینگ پزشکی">
+                        <div class="channel-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ پزشکی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان پزشکی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+m8qz_H-qNHI4MTJk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۵۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 44 -->
+                    <div class="channel-card" data-name="منتورینگ داروسازی">
+                        <div class="channel-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ داروسازی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان داروسازی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+ayP9_RHZOJE1ZmRk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۲۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 45 -->
+                    <div class="channel-card" data-name="منتورینگ دندانپزشکی">
+                        <div class="channel-icon">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ دندانپزشکی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان دندانپزشکی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+gX_i4Ths_soxOWE0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۰۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 46 -->
+                    <div class="channel-card" data-name="منتورینگ پروتز دندانی">
+                        <div class="channel-icon">
+                            <i class="fas fa-teeth"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ پروتز دندانی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان پروتز دندانی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+M8getOubWaAwZGY0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۸۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 47 -->
+                    <div class="channel-card" data-name="منتورینگ علوم آزمایشگاهی">
+                        <div class="channel-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ علوم آزمایشگاهی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان علوم آزمایشگاهی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+9JOcTqzliuxkZTE0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۹۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 48 -->
+                    <div class="channel-card" data-name="منتورینگ بهداشت عمومی">
+                        <div class="channel-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ بهداشت عمومی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان بهداشت عمومی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+FddPaCWnh1xiNDU0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۷۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 49 -->
+                    <div class="channel-card" data-name="منتورینگ فیزیوتراپی">
+                        <div class="channel-icon">
+                            <i class="fas fa-hand-holding-medical"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ فیزیوتراپی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان فیزیوتراپی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+47hIdgQ_bbA5NzY0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۸۵+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 50 -->
+                    <div class="channel-card" data-name="منتورینگ تغذیه">
+                        <div class="channel-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ تغذیه</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان تغذیه ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+Zj2N4Kq5RpVlNTM0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۷۵+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 51 -->
+                    <div class="channel-card" data-name="منتورینگ فناوری اطلاعات سلامت">
+                        <div class="channel-icon">
+                            <i class="fas fa-laptop-medical"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ فناوری اطلاعات سلامت</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان فناوری اطلاعات سلامت ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+q26ohlPCQuhhYjY8" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۶۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 52 -->
+                    <div class="channel-card" data-name="منتورینگ مدیریت خدمات بهداشتی درمانی">
+                        <div class="channel-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ مدیریت خدمات بهداشتی درمانی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان مدیریت خدمات بهداشتی درمانی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+r5usOP4ROzJlYmZk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۵۵+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 53 -->
+                    <div class="channel-card" data-name="منتورینگ مهندسی بهداشت محیط">
+                        <div class="channel-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ مهندسی بهداشت محیط</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان مهندسی بهداشت محیط ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+Hf1-_uWvDtQ0Nzc0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۶۵+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 54 -->
+                    <div class="channel-card" data-name="منتورینگ مهندسی بهداشت حرفه‌ای">
+                        <div class="channel-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ مهندسی بهداشت حرفه‌ای</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان مهندسی بهداشت حرفه‌ای ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+vIcda6hLhuUwMDJk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۵۸+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 55 -->
+                    <div class="channel-card" data-name="منتورینگ مامایی">
+                        <div class="channel-icon">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ مامایی</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان مامایی ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+ij4MY5_fPnA2YjNk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۹۵+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 56 -->
+                    <div class="channel-card" data-name="منتورینگ پرستاری">
+                        <div class="channel-icon">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ پرستاری</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان پرستاری ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+VkKcfvCu8xA3MzU0" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۱۱۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 57 -->
+                    <div class="channel-card" data-name="منتورینگ هوشبری">
+                        <div class="channel-icon">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ هوشبری</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان هوشبری ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+0lCgBcer9ek4MjRk" class="channel-link" target="_blank">
+                            <i class="fab fa-telegram"></i> عضویت در گروه
+                        </a>
+                        <div class="channel-stats">
+                            <span class="stat"><i class="fas fa-users"></i> ۷۰+ عضو</span>
+                            <span class="stat"><i class="fas fa-graduation-cap"></i> منتورینگ</span>
+                        </div>
+                    </div>
+
+                    <!-- کانال 58 -->
+                    <div class="channel-card" data-name="منتورینگ اتاق عمل">
+                        <div class="channel-icon">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <h3 class="channel-name">منتورینگ اتاق عمل</h3>
+                        <p class="channel-description">گروه منتورینگ و راهنمایی دانشجویان اتاق عمل ورودی ۱۴۰۳</p>
+                        <a href="https://t.me/+mzJQjyNkESUxODE0" class="channel-link" target="_blank">
+                            <i class="fab fa-tele

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فایل ها و جزوه ها - دانشگاه علوم پزشکی شهید صدوقی یزد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #159895;
+            --accent-color: #57c5b6;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* هدر و ناوبری */
+        header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            animation: pulse 2s infinite;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* بخش هیرو */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://scienceservice.ir/storage/files/ir/4386/thumb-816x460-6a7564b183df148f05b67a07077effcc.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            animation: fadeIn 1.5s ease-out;
+            margin-top: 80px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        /* بخش جزوه‌ها */
+        .files-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .file-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .file-item:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+
+        .file-item:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        .file-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-icon {
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 3rem;
+        }
+
+        .file-content {
+            padding: 25px;
+        }
+
+        .file-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .file-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .file-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-link i {
+            margin-left: 8px;
+        }
+
+        /* فوتر */
+        footer {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin: 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-section p, .footer-section a {
+            margin-bottom: 10px;
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-right: 10px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* دکمه اسکرول به بالا */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و ناوبری -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>دانشگاه علوم پزشکی شهید صدوقی یزد</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="setting.html">تنظیمات سایت</a></li>
+                    <li><a href="channel.html">کانال های تلگرامی ما</a></li>
+                    <li><a href="robat.html">ربات اختصاصی ما</a></li>
+                    <li><a href="file.html">فایل ها و جزوه ها</a></li>
+                    <li><a href="ertebat.html">ارتباط با ما</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بخش هیرو -->
+    <section class="hero">
+        <h2>فایل ها و جزوه های درسی</h2>
+        <p>دسترسی به منابع آموزشی و جزوات دروس مختلف</p>
+    </section>
+
+    <!-- بخش جزوه‌ها -->
+    <section class="files-section">
+        <div class="container">
+            <h2 class="section-title">جزوات درسی</h2>
+            <div class="files-grid">
+                <!-- آداب پزشکی 2 -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">آداب پزشکی 2</h3>
+                        <p>جزوات و منابع درس آداب پزشکی 2</p>
+                        <a href="https://drive.google.com/drive/folders/1EpgIK10Zh2t9SFEzJZSaToQVB7n4TEIR?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- اخلاق -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">اخلاق</h3>
+                        <p>جزوات و منابع درس اخلاق پزشکی</p>
+                        <a href="https://drive.google.com/drive/folders/1WP3ZBU-Hp_snoB0YSAZiEoFRS6i-dNpZ?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ادبیات فارسی -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">ادبیات فارسی</h3>
+                        <p>جزوات و منابع درس ادبیات فارسی</p>
+                        <a href="https://drive.google.com/drive/folders/1a8MF1A7pji2P0eo5C0wGPfcOkPlg0odT?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- اندیشه 2 -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">اندیشه 2</h3>
+                        <p>جزوات و منابع درس اندیشه 2</p>
+                        <a href="https://drive.google.com/drive/folders/1H1U-Dqt38YRGai4jbR_FwECZvjc7hEtn?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بیوشیمی دیسپلین -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">بیوشیمی دیسپلین</h3>
+                        <p>جزوات و منابع درس بیوشیمی دیسپلین</p>
+                        <a href="https://drive.google.com/drive/folders/1fR0M5DG63UuxvaWwAcq2U9vI2AEGrsfr?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- زبان تخصصی 1 -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">زبان تخصصی 1</h3>
+                        <p>جزوات و منابع درس زبان تخصصی 1</p>
+                        <a href="https://drive.google.com/drive/folders/1NlsFuPIlyXnBvv9GzZ-AE_eWc6kmEbP7?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- علوم تشریح -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">علوم تشریح</h3>
+                        <p>جزوات و منابع درس علوم تشریح</p>
+                        <a href="https://drive.google.com/drive/folders/16oZlBFqwFlcOUGZ-zawmDI4q-pXsDZ2H?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- فیزیولوژی -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">فیزیولوژی</h3>
+                        <p>جزوات و منابع درس فیزیولوژی</p>
+                        <a href="https://drive.google.com/drive/folders/1Wrhay8Vj5yPI4DAPzCqnqKBPJW3RfOYB?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- اپیدمولوژی -->
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">اپیدمولوژی</h3>
+                        <p>جزوات و منابع درس اپیدمولوژی</p>
+                        <a href="https://drive.google.com/drive/folders/19GJzCXfw_-QLkuKM9YWqEZWMw5l0cRZn?usp=sharing" class="file-link" target="_blank">
+                            مشاهده جزوات <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>لینک های سریع</h3>
+                    <a href="index.html">صفحه اصلی</a>
+                    <a href="setting.html">تنظیمات سایت</a>
+                    <a href="channel.html">کانال های تلگرامی</a>
+                    <a href="robat.html">ربات اختصاصی</a>
+                </div>
+                <div class="footer-section">
+                    <h3>ارتباط با ما</h3>
+                    <a href="ertebat.html">تماس با دانشگاه</a>
+                    <a href="ertebat.html">شماره تلفن‌ها</a>
+                    <a href="ertebat.html">آدرس و نقشه</a>
+                    <a href="ertebat.html">پست الکترونیک</a>
+                </div>
+                <div class="footer-section">
+                    <h3>درباره ما</h3>
+                    <p>دانشگاه علوم پزشکی و خدمات بهداشتی درمانی شهید صدوقی یزد</p>
+                    <p>ساخته شده توسط ورودی بهمن 1403</p>
+                    <p>ارائه دهنده خدمات آموزشی و درمانی در استان یزد</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>کلیه حقوق این سایت متعلق به دانشگاه علوم پزشکی شهید صدوقی یزد می باشد © ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- دکمه اسکرول به بالا -->
+    <div class="scroll-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // انیمیشن اسکرول برای بخش‌ها
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileItems = document.querySelectorAll('.file-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fileItems.forEach(item => {
+                observer.observe(item);
+            });
+
+            // دکمه اسکرول به بالا
+            const scrollToTopBtn = document.querySelector('.scroll-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.add('active');
+                } else {
+                    scrollToTopBtn.classList.remove('active');
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
